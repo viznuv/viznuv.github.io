@@ -25,6 +25,15 @@ Last updated: 30 December 2026
 - [Exploring the path to tourist well-being: Analysis of voluntary simplicity tourism engagement](https://viznuv.github.io/publications/voluntary-simplicity-tourism-wellbeing.html): International Journal of Tourism Research, 2025. DOI 10.1002/jtr.70113. Travellers who care about nature build an identity around travelling simply, and that identity raises their well-being. Pride persuades them better than guilt.
 - [What decides my purchase of non-fungible tokens?](https://viznuv.github.io/publications/what-decides-nft-purchase.html): Journal of Consumer Behaviour, 2024. DOI 10.1002/cb.2221. Exclusivity makes buyers willing to pay more for an NFT. The promise that it will gain value makes more of them want to buy.
 
+## Guides
+
+- [Generative engine optimization: how AI assistants describe brands](https://viznuv.github.io/research/generative-engine-optimization.html): What generative engine optimization (GEO) is, how it differs from SEO, what the evidence supports, and how firms can measure their brand in AI answers.
+- [AI agents that act for customers: who is answerable?](https://viznuv.github.io/research/ai-agents-acting-for-customers.html): When AI agents shop and deal with companies for customers, who authorises them and who is responsible? What the evidence shows for service design and policy.
+- [What conversations with AI do to political opinion](https://viznuv.github.io/research/ai-conversations-and-political-opinion.html): Can a chatbot change political views? Evidence from Nature, Science and ongoing research by Vishnu Prasad V on belief change in human–LLM conversation.
+- [Does disclosing a paid partnership hurt an influencer’s post?](https://viznuv.github.io/research/influencer-disclosure.html): What research shows about sponsorship disclosure in influencer marketing: when labels reduce engagement, when they do not, and what brands and regulators can do.
+- [When does brand activism build trust, and when does it backfire?](https://viznuv.github.io/research/brand-activism-and-trust.html): Research on brand activism and consumer trust: why fit and believable messages matter, how missteps undo gains, and what to ask before a brand takes a stand.
+- [Pride or guilt: what moves people towards sustainable choices?](https://viznuv.github.io/research/pride-guilt-sustainable-consumption.html): Do pride or guilt appeals work better for sustainable behaviour? Evidence from research on second-hand shopping and simple travel, with advice for campaigns.
+
 ## Book
 
 - [Responsible Artificial Intelligence: Principles, Methods, and Governance for the Generative AI Era](https://viznuv.github.io/publications/responsible-artificial-intelligence-book.html): with S. Roy. CRC Press, Taylor & Francis, forthcoming.

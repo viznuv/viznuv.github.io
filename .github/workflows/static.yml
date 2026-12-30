@@ -41,3 +41,13 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      # Tells Bing and the other IndexNow engines which pages exist. Never blocks a deployment.
+      - name: Notify IndexNow
+        continue-on-error: true
+        run: |
+          key=$(sed -n 's/^INDEXNOW_KEY = "\(.*\)"$/\1/p' _source/content.py)
+          urls=$(grep -o '<loc>[^<]*' sitemap.xml | sed 's/<loc>//' | jq -R . | jq -s .)
+          jq -n --arg key "$key" --argjson urls "$urls" \
+            '{host: "viznuv.github.io", key: $key, urlList: $urls}' |
+            curl -sS --max-time 30 -o /dev/null -w 'IndexNow answered %{http_code}\n' \
+              -H 'Content-Type: application/json; charset=utf-8' --data-binary @- https://api.indexnow.org/indexnow

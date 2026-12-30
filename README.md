@@ -23,6 +23,10 @@ The HTML pages are generated, so do not edit them directly.
 
 4. Commit. A push to `main` publishes the site.
 
+Topic guides are in `GUIDES`. A paper can also take `pdf="/papers/name.pdf"` and `data="https://..."`;
+the buttons and the Google Scholar PDF tag then appear by themselves. Check the publisher's
+self-archiving policy before adding a PDF.
+
 The build also writes `sitemap.xml`, `robots.txt`, `llms.txt`, `publications.bib`, and the
 structured data and Google Scholar tags in each page.
 
@@ -32,6 +36,8 @@ structured data and Google Scholar tags in each page.
 | --- | --- |
 | `PROFILES` | Google Scholar, ORCID, LinkedIn and SPJIMR links. Blank ones are hidden. |
 | `GOOGLE_VERIFICATION`, `BING_VERIFICATION` | Ownership codes for the search consoles. |
+| `MEDIA` (end of file) | Press, interviews and talks. The section appears once the list has an entry. |
+| `INDEXNOW_KEY` | Lets each deployment tell Bing and other engines which pages exist. |
 | `SHOW_UNDER_REVIEW` | `False` removes papers under review from the publications page and the CV. |
 
 The typefaces are Libertinus Serif and Libertinus Sans, under the SIL Open Font License (`assets/fonts/OFL.txt`).

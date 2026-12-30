@@ -90,6 +90,22 @@ table{border-collapse:collapse;width:100%;margin-bottom:1.2em}
 th{font:400 18px/1.4 var(--sans);color:var(--soft);text-align:left}
 th,td{padding:8px 16px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
 
+/* a result drawn as a path */
+.path{margin:0 0 1.5em;padding:22px 24px 16px;background:#f1f4f8}
+.path ol{list-style:none;display:flex;margin:0 0 12px;padding:0}
+.path li{flex:1 1 auto;margin:0;padding-right:30px;overflow-wrap:normal;min-width:min-content;position:relative;line-height:1.25}
+.path li:last-child{padding-right:0}
+.path li:not(:last-child)::after{content:"";position:absolute;right:9px;top:.62em;width:15px;height:1px;background:var(--blue)}
+.path li:not(:last-child)::before{content:"";position:absolute;right:9px;top:calc(.62em - 3px);width:6px;height:6px;border:solid var(--blue);border-width:1px 1px 0 0;transform:rotate(45deg)}
+.path b{font-weight:600;font-size:18.5px;color:var(--blue);display:block}
+.path span{font:400 17px/1.3 var(--sans);color:var(--soft);display:block}
+.path ol:not(:only-of-type) li{flex:1 1 0}
+.path ol+ol{border-top:1px solid var(--rule);padding-top:12px}
+figcaption{font:400 17px/1.4 var(--sans);color:var(--soft);border-top:1px solid var(--rule);padding-top:10px}
+.guides{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:0 24px;font:400 18px/1.4 var(--sans)}
+.refs{list-style:none;padding:0}
+.refs a{overflow-wrap:anywhere}
+
 /* citation */
 .ref{margin-bottom:.6em}
 pre{font:400 14.5px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;border-left:1px solid var(--rule);padding:2px 0 2px 18px;margin:22px 0 10px}
@@ -117,6 +133,12 @@ footer ul{list-style:none;padding:0;margin:0}
 @media(max-width:940px){
   :root{--margin:150px;--gap:32px}
   .intro{grid-template-columns:minmax(0,1fr) 270px;gap:36px}
+  .path{padding:18px 18px 14px}
+  .path ol{display:block}
+  .path li{padding:0 0 24px}
+  .path li:last-child{padding-bottom:4px}
+  .path li:not(:last-child)::after{right:auto;left:6px;top:auto;bottom:6px;width:1px;height:13px}
+  .path li:not(:last-child)::before{right:auto;left:3px;top:auto;bottom:6px;transform:rotate(135deg)}
 }
 @media(max-width:720px){
   body{font-size:19px}
@@ -134,6 +156,7 @@ footer ul{list-style:none;padding:0;margin:0}
   .dated>li{grid-template-columns:minmax(0,1fr);gap:0;margin-bottom:1.1em}
   .dated>li>span:empty{display:none}
   .index{columns:1}
+  .guides{display:block}
   .foot{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:36px 22px}
   .cols li a{display:inline-block;padding:5px 0}
 }

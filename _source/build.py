@@ -18,8 +18,10 @@ PERSON = {"@id": f"{SITE}/#person"}
 FULL = {  # full names, as published; anything not listed keeps its initials
     ME: "Vishnu Prasad V", "Murthy, M. D. P.": "Meta Dev Prasad Murthy",
     "Joseph, J.": "Joshy Joseph", "Adhikari, A.": "Atanu Adhikari",
+    "Jain, R.": "Rishika Jain", "Sreejesh, S.": "S. Sreejesh",
 }
 BY = {p["slug"]: p for p in PAPERS}
+GUIDE = {g["slug"]: g for g in GUIDES}
 SHORTS = {"index.html": "Home", "research-programme.html": "Research", "publications.html": "Publications",
           "policy-industry.html": "Policy and industry", "teaching-service.html": "Teaching", "cv.html": "CV", "topics.html": "Index"}
 pages = []  # (path, priority) for the sitemap
@@ -29,6 +31,7 @@ pages = []  # (path, priority) for the sitemap
 def href(t):
     if t == "book": t = BOOK["slug"]
     if t in BY or t == BOOK["slug"]: return f"/publications/{t}.html"
+    if t in GUIDE: return f"/research/{t}.html"
     return "/" + t.replace("index.html", "")
 
 def authors(p, bold=True):
@@ -63,6 +66,13 @@ def bibtex(p):
         if p.get("detail"): f["note"] = "In press" if p["year"] == "in press" else p["detail"].rstrip(".")
     body = ",\n".join(f"  {k} = {{{v}}}" for k, v in f.items())
     return f"@{kind}{{{key},\n{body}\n}}".replace("×", "x").replace("–", "--")
+
+def figure(slug):
+    """A result drawn as a row of steps. Turns into a column on a phone."""
+    f = FIGURES.get(slug)
+    if not f: return ""
+    paths = "".join("<ol>" + "".join(f"<li><b>{h}</b>{f'<span>{d}</span>' if d else ''}</li>" for h, d in p) + "</ol>" for p in f["paths"])
+    return f'<figure class="path">{paths}<figcaption>{f["caption"]}</figcaption></figure>'
 
 dot = lambda p: "" if p["title"].endswith("?") else "."
 
@@ -129,7 +139,7 @@ def ld_book():
 # -------------------------------------------------------------- page template
 def page(path, title, desc, body, graph=None, crumbs=(), head="", kind="WebPage", prio="0.7", index=True, cls=""):
     url = SITE + "/" + path.replace("index.html", "")
-    nav = "".join(f'<li><a href="{href(k)}"{" aria-current=page" if k == path or (k == "publications.html" and path.startswith("publications/")) else ""}>{v}</a></li>'
+    nav = "".join(f'<li><a href="{href(k)}"{" aria-current=page" if k == path or (k == "publications.html" and path.startswith("publications/")) or (k == "research-programme.html" and path.startswith("research/")) else ""}>{v}</a></li>'
                   for k, v in SHORTS.items() if k != "index.html")
     node = {"@type": kind, "@id": url + "#page", "url": url, "name": title, "description": desc, "dateModified": UPDATED,
             "inLanguage": "en", "isPartOf": {"@id": f"{SITE}/#website"}}
@@ -153,7 +163,7 @@ def page(path, title, desc, body, graph=None, crumbs=(), head="", kind="WebPage"
 <meta name="description" content="{esc(desc)}">
 <meta name="author" content="{NAME}">
 {seo}
-<meta property="og:type" content="{'profile' if kind == 'ProfilePage' else 'article' if path.startswith('publications/') else 'website'}">
+<meta property="og:type" content="{'profile' if kind == 'ProfilePage' else 'article' if path.startswith(('publications/', 'research/')) else 'website'}">
 <meta property="og:site_name" content="{NAME}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
@@ -221,6 +231,10 @@ BIO = (f"{NAME} is an Assistant Professor of Management at SPJIMR, Mumbai. The r
 
 
 # ----------------------------------------------------------------------- home
+def guide_links(pid):
+    gs = [x for x in GUIDES if x["programme"] == pid]
+    return ul([f'<a href="{href(x["slug"])}">{x["nav"]}</a>' for x in gs], "guides") if gs else ""
+
 def home():
     intro = f"""<div class="intro">
 <div class="say">
@@ -240,7 +254,7 @@ def home():
         ("2026", 'Selected as a <a href="/policy-industry.html#raisina">Raisina Young Fellow</a> by the Asian Forum on Global Governance.'),
         ("2026", 'Track Chair at the AMA Winter Academic Conference, with <a href="/publications.html#conferences">two papers</a> on the programme.'),
     ])
-    prog = "".join(f'<h3><a href="/research-programme.html#{g["id"]}">{g["title"]}</a></h3><p>{g["home"]}</p>' for g in PROGRAMMES)
+    prog = "".join(f'<h3><a href="/research-programme.html#{g["id"]}">{g["title"]}</a></h3><p>{g["home"]}</p>' + guide_links(g["id"]) for g in PROGRAMMES)
     sel = [BY[s] for s in ("influencer-disclosure-signal-interference", "nft-signal-coherence-liquidity", "recommerce-norms-emotions-motives", "metaverse-service-competence-warmth")]
     aw = dated([(y, f"<b>{t}</b><br>{o}") for y, t, o, _ in AWARDS])
     work = dl([
@@ -248,9 +262,9 @@ def home():
         ("Companies", 'I work with managers through executive programmes and applied projects on AI, consumer behaviour and marketing analytics. See <a href="/policy-industry.html#industry">topics for organisations</a>.'),
         ("Policy bodies and think tanks", 'My research speaks to disclosure rules, accountability for AI services and sustainable consumption. See <a href="/policy-industry.html#policy">questions for policy</a>.'),
     ])
-    body = intro + row("Recently", news) + row("Research", prog, "research") \
+    body = intro + row("Research", prog, "research") \
         + row("Selected articles", pubs(sel) + '<p class="more"><a href="/publications.html">All publications and work in progress</a></p>', "articles") \
-        + row("Awards and grants", aw, "awards") + row("Working together", work) \
+        + row("Recently", news, "news") + row("Awards and grants", aw, "awards") + row("Working together", work) \
         + row("Short biography", f"<p>{BIO}</p><p class=\"note\">Free to use in programmes and introductions.</p>", "biography") \
         + row("Contact", f"<p>The best way to reach me is by email at {mail}. I am based at SPJIMR in Mumbai, India.</p>", "contact")
     page("index.html", f"{NAME} | Assistant Professor of Management, SPJIMR",
@@ -264,6 +278,8 @@ def research():
     for g in PROGRAMMES:
         ps = [p for p in PAPERS if p["programme"] == g["id"]]
         related = "<h3>Published work</h3>" + ul([f'<a href="{href(p["slug"])}">{p["title"]}</a>{dot(p)} <i>{p["journal"]}</i>, {p["year"]}.' for p in ps])
+        gs = [x for x in GUIDES if x["programme"] == g["id"]]
+        if gs: related = "<h3>Guides</h3>" + ul([f'<a href="{href(x["slug"])}">{x["title"]}</a>' for x in gs]) + related
         secs.append(row(g["title"], f'<p class="open">{g["intro"]}</p>' + dl(g["strands"]) + related, g["id"]))
     fund = dated([(y, f"<b>{t}</b><br>{o}<br>{d}") for y, t, o, d in AWARDS if "Fellow" not in t])
     body = head_block("Research", "Three programmes with one shared question: what happens to human judgement when technology changes the setting in which people choose?",
@@ -329,13 +345,17 @@ def paper_pages():
         head = "".join(f'<meta name="{k}" content="{esc(v)}">\n' for k, v in m)
         g = next(g for g in PROGRAMMES if g["id"] == p["programme"])
         info = f'<p class="by">{authors(p)}</p><p class="ven">{venue(p)} <span class="rate">{p["rating"]}</span></p>'
-        read = f'<p class="acts"><a href="https://doi.org/{p["doi"]}">Read the article at the publisher</a></p>' if p.get("doi") else '<p class="note">The link to the article will be added when it is published online.</p>'
+        # optional extras in content.py: pdf="/papers/x.pdf", data="https://osf.io/..."
+        if p.get("pdf"): head += f'<meta name="citation_pdf_url" content="{SITE}{p["pdf"]}">\n'
+        more = "".join(f' <a href="{p[k]}">{t}</a>' for k, t in (("pdf", "Accepted manuscript (PDF)"), ("data", "Data and materials")) if p.get(k))
+        read = f'<p class="acts"><a href="https://doi.org/{p["doi"]}">Read the article at the publisher</a>{more}</p>' if p.get("doi") else '<p class="note">The link to the article will be added when it is published online.</p>'
         body = f'<article><div class="head paper">{crumb}<h1>{p["title"]}</h1>{info}<p class="lede">{p["line"]}</p>{read}</div>'
         body += row("The question", f'<p>{p["question"]}</p>') + row("How it was studied", f'<p>{p["approach"]}</p>')
-        if p["findings"]: body += row("What it found", ul(p["findings"]))
+        if p["findings"]: body += row("What it found", figure(p["slug"]) + ul(p["findings"]))
+        if p.get("early"): body += row("Conference version", f'<p>{p["early"]}</p>')
         body += row("Why it matters", f'<p>{p["matters"]}</p>') + row("Keywords", f'<p>{", ".join(p["keywords"])}</p>') + row("Cite this article", cite(p, apa(p)), "cite")
         others = [q for q in PAPERS if q is not p and q["programme"] == p["programme"]]
-        rel = [f'<a href="{href(q["slug"])}">{q["title"]}</a>{dot(q)} <i>{q["journal"]}</i>, {q["year"]}.' for q in others] + [f'Research programme: <a href="/research-programme.html#{g["id"]}">{g["title"]}</a>']
+        rel = [f'Guide: <a href="{href(x["slug"])}">{x["title"]}</a>' for x in GUIDES if p["slug"] in x["papers"]] + [f'<a href="{href(q["slug"])}">{q["title"]}</a>{dot(q)} <i>{q["journal"]}</i>, {q["year"]}.' for q in others] + [f'Research programme: <a href="/research-programme.html#{g["id"]}">{g["title"]}</a>']
         body += row("Related", ul(rel)) + f'<p class="note end">This summary was written for the website. {"Please cite the published article." if p.get("doi") else "Please cite the article."}</p></article>'
         d = plain(p["line"])
         d = d if len(d) > 110 else f"{d} {p['journal']}, {p['year']}."
@@ -350,14 +370,35 @@ def paper_pages():
          body, graph=[ld_book()], crumbs=[("Publications", "publications.html"), ("Responsible Artificial Intelligence", f'publications/{b["slug"]}.html')], prio="0.8")
 
 
+def guides():
+    for g in GUIDES:
+        prog = next(x for x in PROGRAMMES if x["id"] == g["programme"])
+        body = f'<article><div class="head"><p class="crumb"><a href="/research-programme.html">Research</a></p><h1>{g["title"]}</h1><p class="lede">{g["lede"]}</p><p class="note">By {NAME}, SPJIMR. Updated {UPD_H}.</p></div>'
+        for t, b in g["sections"]:
+            fig = "".join(figure(s) for s in g["papers"]) if t == "What my work adds" else ""
+            body += row(t, b + fig)
+        body += row("References", ul([f'{t} <a href="{u}">{u.replace("https://", "")}</a>' for t, u in sorted(g["refs"], key=lambda r: plain(r[0]))], "refs"))
+        rel = [f'<a href="{href(s)}">{BY[s]["title"]}</a>{dot(BY[s])} <i>{BY[s]["journal"]}</i>, {BY[s]["year"]}.' for s in g["papers"]]
+        rel += [f'<a href="{href(x["slug"])}">{x["title"]}</a>' for x in GUIDES if x is not g and x["programme"] == g["programme"]]
+        rel += [f'Research programme: <a href="/research-programme.html#{prog["id"]}">{prog["title"]}</a>', f'Questions or a project in mind? Write to {mail}.']
+        body += row("Read next", ul(rel)) + "</article>"
+        url = SITE + href(g["slug"])
+        ld = {"@type": "Article", "@id": url + "#article", "headline": g["title"], "description": g["desc"], "url": url, "mainEntityOfPage": url, "inLanguage": "en",
+              "author": {**PERSON, "@type": "Person", "name": NAME, "url": SITE + "/"}, "datePublished": GUIDES_PUBLISHED, "dateModified": UPDATED, "image": f"{SITE}/assets/share.jpg",
+              "citation": [{"@type": "CreativeWork", "name": plain(t), "url": u} for t, u in g["refs"]]}
+        page(f'research/{g["slug"]}.html', f'{g["nav"]} | {NAME}', g["desc"], body, graph=[ld], crumbs=[("Research", "research-programme.html"), (g["nav"], f'research/{g["slug"]}.html')], prio="0.8",
+             head=f'<meta property="article:published_time" content="{GUIDES_PUBLISHED}">\n<meta property="article:modified_time" content="{UPDATED}">\n')
+
+
 # ------------------------------------------------------------ policy, industry
 def policy():
-    q = dl([(a, b + (f' See <a href="{href(s)}">{BY[s]["short"]}</a>.' if s else "")) for a, b, s in POLICY])
+    q = dl([(a, b + (f' See <a href="{href(s)}">{(GUIDE[s]["nav"] if s in GUIDE else BY[s]["short"]).rstrip("?")}</a>.' if s else "")) for a, b, s in POLICY])
     body = head_block("Policy and industry", "Much of my research starts from a practical problem that a regulator or a manager also has to solve. This page sets out where the two meet.",
         jump([("policy", "Questions for policy"), ("raisina", "Raisina Young Fellowship"), ("industry", "For organisations"), ("background", "Industry background"), ("enquiries", "Enquiries")])) \
         + row("Questions for policy", q, "policy") \
         + row("Raisina Young Fellowship", "<p>In 2026 I was selected as a Raisina Young Fellow by the Asian Forum on Global Governance, run by the Observer Research Foundation with Stiftung Mercator. The programme brings together emerging leaders in policy, geopolitics and global governance.</p>", "raisina") \
-        + row("For organisations", dl(INDUSTRY), "industry") \
+        + row("For organisations", dl([(a, b + (f' See <a href="{href(s)}">{GUIDE[s]["nav"].rstrip("?")}</a>.' if s else "")) for a, b, s in INDUSTRY]), "industry") \
+        + (row("Media and talks", dated(MEDIA), "media") if MEDIA else "") \
         + row("Industry background", dl([
             ("Vodafone India, product manager, 2017 to 2018", "Managed the postpaid portfolio for Madhya Pradesh and Chhattisgarh: 150,000 active customers and 11 per cent of circle revenue. Ran multi-channel campaigns and designed upselling and retention products from usage analytics."),
             ("Executive programmes", "Programmes for healthcare, manufacturing, retail and financial services, and for Axis Bank, during my time at Jio Institute."),
@@ -457,6 +498,7 @@ def rest():
     (ROOT / "sitemap.xml").write_text(sm, encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"# All crawlers are welcome, including those used by AI search and assistants.\nUser-agent: *\nDisallow: /_source/\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
     (ROOT / "publications.bib").write_text("\n\n".join(bibtex(p) for p in PAPERS + [BOOK]) + "\n", encoding="utf-8")
+    (ROOT / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
     md = lambda s: plain(re.sub(r"</?i>", "*", s))
     L = [f"# {NAME}", "", "> Assistant Professor of Management at SPJIMR (S. P. Jain Institute of Management and Research), Mumbai, India. Studies how artificial intelligence and other emerging technologies change consumer decisions, brand relationships and public opinion.",
          "", md(BIO), "", f"Contact: {EMAIL}", f"Last updated: {UPD_H}", "", "## Main pages", ""]
@@ -464,10 +506,11 @@ def rest():
              "teaching-service.html": "courses, executive education and service", "cv.html": "full curriculum vitae", "topics.html": "alphabetical index of subjects"}
     L += [f"- [{SHORTS[k]}]({SITE}/{k}): {v}" for k, v in names.items()] + ["", "## Journal articles", ""]
     L += [f"- [{p['title']}]({SITE}{href(p['slug'])}): {p['journal']}, {p['year']}." + (f" DOI {p['doi']}." if p.get("doi") else "") + f" {p['line']}" for p in PAPERS]
+    L += ["", "## Guides", ""] + [f"- [{g['title']}]({SITE}{href(g['slug'])}): {g['desc']}" for g in GUIDES]
     L += ["", "## Book", "", f"- [{BOOK['title']}]({SITE}{href('book')}): with S. Roy. {BOOK['publisher']}, forthcoming.", "", "## Awards and grants", ""]
     L += [f"- {plain(t)}, {plain(o)}, {y}. {plain(d)}" for y, t, o, d in AWARDS]
     (ROOT / "llms.txt").write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
-home(); research(); publications(); paper_pages(); policy(); teaching(); cv(); topics(); rest()
+home(); research(); guides(); publications(); paper_pages(); policy(); teaching(); cv(); topics(); rest()
 print(f"Built {len(pages)} indexed pages.")

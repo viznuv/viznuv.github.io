@@ -5,6 +5,7 @@ from the published abstracts. HTML is allowed inside strings.
 """
 
 UPDATED = "2026-12-30"
+GUIDES_PUBLISHED = "2026-12-30"
 SITE = "https://viznuv.github.io"
 NAME = "Vishnu Prasad V"
 EMAIL = "vishnu.prasad@spjimr.org"
@@ -22,6 +23,9 @@ PROFILES = {
 # Codes from Google Search Console and Bing Webmaster Tools (the content="..." part).
 GOOGLE_VERIFICATION = ""
 BING_VERIFICATION = ""
+
+# IndexNow key: lets the deployment tell Bing and others about new pages.
+INDEXNOW_KEY = "68a6ba49d5c222833a8b44127fcd47f2"
 
 # Set to False to take the titles of papers under review off the whole site
 # (useful while a double-anonymous review is running).
@@ -42,6 +46,7 @@ PAPERS = [
         question="Regulators and platforms ask influencers to declare paid partnerships. The label is meant to inform, but audiences do not read it in isolation. They read it next to everything else they know about the influencer and the brand. This paper asks when those other signals support a disclosure and when they get in its way.",
         approach="The paper treats a sponsored post as a bundle of signals. It examines two conditions under which a disclosure can work differently: how consistent the influencer’s persona is, and how well the influencer and the brand fit each other. Signal interference is the mechanism that links them.",
         findings=None,
+        early="An earlier version was presented at the AG Marketing meeting in November 2025. It compared disclosed and undisclosed posts within 51,270 influencer–brand pairs. Low-salience labels had neutral to positive effects on engagement, while high-salience labels carried a penalty. The penalty was largest when authenticity and brand fit were both low, and about half as large when the signals agreed. The figures in the published article may differ. The abstract appears in the <a href=\"https://publikationen.bibliothek.kit.edu/1000193606\">meeting report</a>.",
         matters="Disclosure rules tend to assume that a label works the same way for everyone who uses it. If its effect depends on persona and fit, brands need to think about the partnership before they think about the wording, and regulators have reason to look beyond whether a label is present.",
         keywords=["influencer marketing", "sponsorship disclosure", "signalling theory", "persona consistency", "influencer–brand fit", "advertising transparency"],
     ),
@@ -206,7 +211,7 @@ PROGRAMMES = [
          strands=[
             ("Brands inside large language models", "When a buyer asks an AI assistant for advice, the model’s picture of a brand may matter as much as the brand’s own advertising. With support from a NASMEI faculty research grant, this project develops benchmarks for how language models represent brands, a basis for what is now called generative engine optimization."),
             ("AI agents that act for customers", "Work on delegated service and customer authorization, together with a project on agentic AI in inclusive purchase decisions that is supported by a Sheth Foundation grant. The central concern is who remains answerable when software acts for someone."),
-            ("Opinion change in conversation with AI", "Longer dialogues with a language model narrow the vocabulary people use, yet widen the distance between their beliefs on contentious topics. This work was presented at the 2026 AMA Winter Academic Conference."),
+            ("Opinion change in conversation with AI", "Longer dialogues with a language model narrow the vocabulary in use, yet widen belief distance on contentious topics. This work was presented at the 2026 AMA Winter Academic Conference."),
             ("Influencer marketing and disclosure", "A sponsorship label is one signal among several. The paper accepted at the <i>European Journal of Marketing</i> examines how persona consistency and influencer–brand fit change its effect."),
             ("Recommendation and personalization", "Comparisons of personalized, collaborative-filter and generic recommendation engines using multilevel mixed-effects models and causal estimators, alongside work on fine-tuning language models to shopper intent."),
          ]),
@@ -245,18 +250,18 @@ METHODS = [
 
 # ------------------------------------------------------------- policy, industry
 POLICY = [
-    ("Does a disclosure label protect consumers?", "Advertising rules rely on influencers declaring paid partnerships. My work with colleagues shows why the label should not be judged alone. Its effect is tied to the influencer’s persona and to the fit with the brand.", "influencer-disclosure-signal-interference"),
-    ("Who answers for what an AI system promises?", "I study authority, responsibility and access in Indian-language AI, and what customers need to authorize before an AI agent acts for them. Both questions bear on how accountability is assigned as AI services reach people in more languages and take on more tasks.", None),
-    ("What do conversations with AI do to political opinion?", "With S. Rajan and P. Sarma, I look at political conversations with AI and at how platform power relates to elite agendas and polarisation across election cycles. Related work finds that extended dialogue with a language model widens belief distance on contentious topics.", None),
-    ("What moves people towards sustainable choices?", "Across two studies, pride emerges as an effective lever. In sustainable tourism it outperforms guilt. In second-hand markets it strengthens the intention that personal norms create, while perceived social sanctions weaken it.", "recommerce-norms-emotions-motives"),
+    ("Does a disclosure label protect consumers?", "Advertising rules rely on influencers declaring paid partnerships. My work with colleagues shows why the label should not be judged alone. Its effect is tied to the influencer’s persona and to the fit with the brand.", "influencer-disclosure"),
+    ("Who answers for what an AI system promises?", "I study authority, responsibility and access in Indian-language AI, and what customers need to authorize before an AI agent acts for them. Both questions bear on how accountability is assigned as AI services reach people in more languages and take on more tasks.", "ai-agents-acting-for-customers"),
+    ("What do conversations with AI do to political opinion?", "With S. Rajan and P. Sarma, I look at political conversations with AI and at how platform power relates to elite agendas and polarisation across election cycles. Related work finds that extended dialogue with a language model widens belief distance on contentious topics.", "ai-conversations-and-political-opinion"),
+    ("What moves people towards sustainable choices?", "Across two studies, pride emerges as an effective lever. In sustainable tourism it outperforms guilt. In second-hand markets it strengthens the intention that personal norms create, while perceived social sanctions weaken it.", "pride-guilt-sustainable-consumption"),
     ("What makes a digital asset market trustworthy?", "The NFT studies examine how buyers weigh marketplace reputation and perceived regulatory support, and why incoherent signals leave a market illiquid.", "what-decides-nft-purchase"),
 ]
 INDUSTRY = [
-    ("How your brand appears in AI answers", "Customers now ask language models which product to choose. I develop benchmarks for how these models represent brands, so that a firm can measure its position before trying to change it."),
-    ("Designing services for AI agents", "When software shops or complains on a customer’s behalf, firms must decide what it may do and who is responsible. My research on delegated service speaks directly to that design problem."),
-    ("Influencer partnerships and disclosure", "Choosing partners whose persona and fit support a disclosure, and measuring what those partnerships contribute across platforms."),
-    ("Taking a public position", "When brand activism earns trust, when it provokes a reaction, and why gains can disappear after a misstep."),
-    ("Building AI capability in teams", "Executive programmes on AI, language-model applications and agentic AI for managers who need to make decisions about these tools and not only hear about them."),
+    ("How your brand appears in AI answers", "Customers now ask language models which product to choose. I develop benchmarks for how these models represent brands, so that a firm can measure its position before trying to change it.", "generative-engine-optimization"),
+    ("Designing services for AI agents", "When software shops or complains on a customer’s behalf, firms must decide what it may do and who is responsible. My research on delegated service speaks directly to that design problem.", "ai-agents-acting-for-customers"),
+    ("Influencer partnerships and disclosure", "Choosing partners whose persona and fit support a disclosure, and measuring what those partnerships contribute across platforms.", "influencer-disclosure"),
+    ("Taking a public position", "When brand activism earns trust, when it provokes a reaction, and why gains can disappear after a misstep.", "brand-activism-and-trust"),
+    ("Building AI capability in teams", "Executive programmes on AI, language-model applications and agentic AI for managers who need to make decisions about these tools and not only hear about them.", None),
 ]
 
 # ---------------------------------------------------------------------- index
@@ -264,29 +269,31 @@ INDUSTRY = [
 R, P, T, O, C = "research-programme.html", "publications.html", "teaching-service.html", "policy-industry.html", "cv.html"
 INDEX = {
     "Account sharing, streaming platforms": [("research", R + "#virtual"), ("conference paper, 2023", P + "#conferences")],
-    "Agentic AI": [("research on AI agents", R + "#algorithms"), ("Sheth Foundation grant", R + "#funding"), ("executive course", T + "#courses"), ("for organisations", O + "#industry")],
+    "Agentic AI": [("guide", "ai-agents-acting-for-customers"), ("research on AI agents", R + "#algorithms"), ("Sheth Foundation grant", R + "#funding"), ("executive course", T + "#courses"), ("for organisations", O + "#industry")],
     "AI Classroom": [("public education", T + "#executive")],
     "AI governance and accountability": [("policy questions", O + "#policy"), ("Responsible AI book", "book")],
     "Awards and grants": [("research funding and awards", R + "#funding"), ("full list", C + "#honours")],
     "Bayesian models": [("methods", R + "#methods"), ("marketing-mix pilot", R + "#pilots")],
     "Blockchain": [("signal coherence", "nft-signal-coherence-liquidity"), ("NFT purchase", "what-decides-nft-purchase")],
-    "Brand activism": [("research", R + "#ethics"), ("Franco Nicosia award", R + "#funding"), ("for organisations", O + "#industry")],
-    "Brand representations in large language models": [("research", R + "#algorithms"), ("NASMEI grant", R + "#funding"), ("conference paper, 2025", P + "#conferences")],
+    "Brand activism": [("guide", "brand-activism-and-trust"), ("research", R + "#ethics"), ("Franco Nicosia award", R + "#funding"), ("for organisations", O + "#industry")],
+    "Brand representations in large language models": [("guide", "generative-engine-optimization"), ("research", R + "#algorithms"), ("NASMEI grant", R + "#funding"), ("conference paper, 2025", P + "#conferences")],
     "Brand trust": [("activism and recovery", R + "#ethics"), ("work in progress", P + "#progress")],
     "Cause-related marketing": [("research", R + "#ethics")],
     "Competence and warmth": [("metaverse services", "metaverse-service-competence-warmth")],
     "Contextual bandits": [("budget allocation pilot", R + "#pilots")],
     "Curriculum vitae": [("full CV", C)],
     "Doctoral training, IIM Kozhikode": [("education", C + "#education")],
+    "Delegation to AI": [("guide", "ai-agents-acting-for-customers")],
+    "Disclosure of sponsorship": [("guide", "influencer-disclosure"), ("article", "influencer-disclosure-signal-interference")],
     "Dynamic pricing": [("Q-learning pilot", R + "#pilots")],
     "Executive education": [("programmes", T + "#executive"), ("for organisations", O + "#industry")],
     "Experiments": [("methods", R + "#methods"), ("2 × 2 × 2 design, NFT markets", "nft-signal-coherence-liquidity"), ("recommerce", "recommerce-norms-emotions-motives")],
-    "Generative engine optimization (GEO)": [("research", R + "#algorithms"), ("for organisations", O + "#industry"), ("conference paper, 2025", P + "#conferences")],
+    "Generative engine optimization (GEO)": [("guide", "generative-engine-optimization"), ("research", R + "#algorithms"), ("for organisations", O + "#industry"), ("conference paper, 2025", P + "#conferences")],
     "Greenwashing": [("conference paper, 2025", P + "#conferences")],
-    "Guilt and pride": [("recommerce", "recommerce-norms-emotions-motives"), ("sustainable tourism", "voluntary-simplicity-tourism-wellbeing"), ("policy questions", O + "#policy")],
+    "Guilt and pride": [("guide", "pride-guilt-sustainable-consumption"), ("recommerce", "recommerce-norms-emotions-motives"), ("sustainable tourism", "voluntary-simplicity-tourism-wellbeing"), ("policy questions", O + "#policy")],
     "Human–AI interaction": [("research", R + "#algorithms"), ("policy questions", O + "#policy")],
     "Indian-language AI": [("policy questions", O + "#policy")],
-    "Influencer marketing": [("disclosure and signal interference", "influencer-disclosure-signal-interference"), ("research", R + "#algorithms"), ("marketing-mix pilot", R + "#pilots")],
+    "Influencer marketing": [("guide to disclosure", "influencer-disclosure"), ("disclosure and signal interference", "influencer-disclosure-signal-interference"), ("research", R + "#algorithms"), ("marketing-mix pilot", R + "#pilots")],
     "Jio Institute": [("appointment", C + "#appointments"), ("service", T + "#university")],
     "Large language models": [("research", R + "#algorithms"), ("methods", R + "#methods"), ("courses", T + "#courses")],
     "Liquidity and market-making": [("NFT markets", "nft-signal-coherence-liquidity")],
@@ -296,8 +303,9 @@ INDEX = {
     "Non-fungible tokens (NFTs)": [("purchase decisions", "what-decides-nft-purchase"), ("liquidity", "nft-signal-coherence-liquidity"), ("brand signalling pilot", R + "#pilots")],
     "Norm Activation Model": [("recommerce", "recommerce-norms-emotions-motives")],
     "Overconsumption": [("social commerce", R + "#virtual")],
+    "Persuasion by AI": [("guide", "ai-conversations-and-political-opinion")],
     "Policy": [("questions for policy", O + "#policy"), ("Raisina Young Fellowship", O + "#raisina")],
-    "Political communication": [("papers under revision", P + "#revise"), ("policy questions", O + "#policy")],
+    "Political communication": [("guide", "ai-conversations-and-political-opinion"), ("papers under revision", P + "#revise"), ("policy questions", O + "#policy")],
     "Purchase bursts and hot streaks": [("conference papers", P + "#conferences")],
     "Raisina Young Fellowship": [("policy", O + "#raisina")],
     "Recommendation systems": [("research", R + "#algorithms")],
@@ -308,10 +316,129 @@ INDEX = {
     "Signalling theory": [("influencer disclosure", "influencer-disclosure-signal-interference"), ("NFT markets", "nft-signal-coherence-liquidity")],
     "SPJIMR": [("appointment", C + "#appointments"), ("contact", "index.html#contact")],
     "Stereotype Content Model": [("metaverse services", "metaverse-service-competence-warmth")],
-    "Sustainable consumption": [("research", R + "#ethics"), ("recommerce", "recommerce-norms-emotions-motives"), ("tourism", "voluntary-simplicity-tourism-wellbeing")],
+    "Sustainable consumption": [("guide", "pride-guilt-sustainable-consumption"), ("research", R + "#ethics"), ("recommerce", "recommerce-norms-emotions-motives"), ("tourism", "voluntary-simplicity-tourism-wellbeing")],
     "Tourism": [("voluntary simplicity", "voluntary-simplicity-tourism-wellbeing")],
     "Valence framework": [("NFT purchase", "what-decides-nft-purchase")],
     "Vodafone India": [("professional experience", C + "#experience"), ("industry background", O + "#background")],
     "Voluntary simplicity": [("tourist well-being", "voluntary-simplicity-tourism-wellbeing")],
     "Well-being": [("tourism", "voluntary-simplicity-tourism-wellbeing")],
 }
+
+# --------------------------------------------------------------------- guides
+# Plain-language pages on the questions people search for. Outside claims carry a
+# reference that was checked in December 2026. Keep "own" to what is public.
+GUIDES = [
+    dict(
+        slug="generative-engine-optimization", programme="algorithms", nav="How AI assistants describe brands",
+        title="Generative engine optimization: how AI assistants describe brands",
+        desc="What generative engine optimization (GEO) is, how it differs from SEO, what the evidence supports, and how firms can measure their brand in AI answers.",
+        lede="Generative engine optimization, or GEO, means improving how a brand or a source appears in answers written by AI systems. Before a firm can improve its position, it has to be able to measure it.",
+        sections=[
+            ("How it differs from search", "<p>A search engine returns a list and leaves the reader to judge. An AI assistant writes the judgement itself. A brand can be recommended, mentioned in passing, described wrongly or left out, and the customer may never see the sources behind the answer. A rank position captures none of this.</p>"),
+            ("What the evidence says", "<p>Aggarwal and colleagues (2024) introduced the term and tested it on a benchmark of queries. Adding citations, quotations from relevant sources and statistics raised a source’s visibility by up to 40 per cent, and the best method varied by subject. Most of that evidence comes from a simulated engine, so the size of the effect should not be assumed to carry over to every assistant.</p><p>Google’s own guidance is more conservative. It states that no special files or markup are needed to appear in its AI features, and that the usual foundations of search still apply.</p>"),
+            ("What I am working on", "<p>With a Bala &amp; Vasantha Balachandran Faculty Research Grant from NASMEI, I am developing benchmarks for how large language models represent brands. The work was presented at the 2025 NASMEI Conference.</p>"),
+            ("What a firm can do now", "<p>These are my suggestions, not results from the project.</p>" + "<ul><li>Ask the same questions of several models, more than once. Answers vary between models and between attempts.</li><li>Record two things separately: whether the brand is mentioned, and what is said about it.</li><li>Check the facts. An error about price, safety or availability matters more than a missing mention.</li><li>Keep basic information about the brand consistent, public and easy to crawl.</li></ul>"),
+        ],
+        refs=[
+            ("Aggarwal, P., Murahari, V., Rajpurohit, T., Kalyan, A., Narasimhan, K., &amp; Deshpande, A. (2024). GEO: Generative engine optimization. <i>KDD ’24</i>.", "https://doi.org/10.48550/arXiv.2311.09735"),
+            ("Google Search Central. AI features and your website.", "https://developers.google.com/search/docs/appearance/ai-features"),
+        ], papers=[],
+    ),
+    dict(
+        slug="ai-agents-acting-for-customers", programme="algorithms", nav="AI agents that act for customers",
+        title="AI agents that act for customers: who is answerable?",
+        desc="When AI agents shop and deal with companies for customers, who authorises them and who is responsible? What the evidence shows for service design and policy.",
+        lede="An AI agent can now compare, choose and buy on a person’s behalf. Convenience is the easy part. The harder part is deciding what the agent may do and who answers when it gets something wrong.",
+        sections=[
+            ("Why delegation is different", "<p>Puntoni and colleagues (2021) describe four ways in which consumers experience AI: it captures their data, classifies them, acts for them and interacts with them socially. Acting for them is the third, delegation. A recommendation still leaves the choice with the customer. A delegated purchase does not, so consent has to be given before the event and not at the checkout.</p>"),
+            ("What the evidence says", "<p>Agents do not shop as neutral experts. In randomized experiments in a mock marketplace, Allouah and colleagues (2025) found that where a product appears on the page has a large effect on whether an agent picks it. Listings tagged as sponsored were chosen less often, and an endorsement from the platform raised selection. The pattern differed from one model to another, so changing the model can change what gets bought.</p>"),
+            ("What I am working on", "<p>I study delegated service and customer authorization, and I hold a Sheth Foundation Marketing Research Grant for work on agentic AI in inclusive consumer purchase decisions.</p>"),
+            ("Questions to settle before launch", "<p>For a firm that offers an agent, or serves one, I would start here.</p><ul><li>What may the agent do without asking, and above what value or risk must it check?</li><li>Can the customer see what was done in their name, and why?</li><li>Can the decision be reversed, and by whom?</li><li>Does the service work for people who are less confident with digital tools or who use another language?</li></ul><p>Regulators face the same list from the other side, together with the question of who carries the loss when no one can say why the agent acted as it did.</p>"),
+        ],
+        refs=[
+            ("Allouah, A., Besbes, O., Figueroa, J. D., Kanoria, Y., &amp; Kumar, A. (2025). What is your AI agent buying? <i>arXiv</i>.", "https://doi.org/10.48550/arXiv.2508.02630"),
+            ("Puntoni, S., Reczek, R. W., Giesler, M., &amp; Botti, S. (2021). Consumers and artificial intelligence: An experiential perspective. <i>Journal of Marketing</i>, <i>85</i>(1), 131–151.", "https://doi.org/10.1177/0022242920953847"),
+        ], papers=[],
+    ),
+    dict(
+        slug="ai-conversations-and-political-opinion", programme="algorithms", nav="AI conversations and political opinion",
+        title="What conversations with AI do to political opinion",
+        desc="Can a chatbot change political views? Evidence from Nature, Science and ongoing research by Vishnu Prasad V on belief change in human–LLM conversation.",
+        lede="Large experiments now show that a conversation with an AI system can move political attitudes. What such conversations do when no one has asked the system to persuade is less well understood.",
+        sections=[
+            ("What the evidence says", "<p>Lin and colleagues (2025) ran experiments around elections in the United States, Canada and Poland. Chatbots instructed to argue for a candidate shifted voters’ attitudes, and those arguing for candidates on the political right made more inaccurate claims in all three countries.</p><p>Hackenburg and colleagues (2025) asked what makes these systems persuasive. Post-training and prompting mattered more than personalization or the size of the model, and greater persuasiveness could come with lower factual accuracy.</p>"),
+            ("What I am working on", "<p>My work in this area looks at the conversation itself. In research presented at the 2026 AMA Winter Academic Conference, longer dialogues with a language model reduced the variety of words used, yet widened belief distance on contentious topics. The language narrowed while the beliefs moved apart.</p><p>With S. Rajan and P. Sarma, I am also studying political conversations with AI, and platform power, elite agendas and polarisation across election cycles.</p>"),
+            ("Why it matters for policy", "<p>Rules written for political advertising assume a message that is the same for everyone and can be archived. A conversation is neither. Each person receives a different one, shaped by what they said first. Oversight that looks only at published content will miss it, which is a reason to give independent researchers access to how these systems behave in long conversations.</p>"),
+        ],
+        refs=[
+            ("Hackenburg, K., et al. (2025). The levers of political persuasion with conversational AI. <i>Science</i>.", "https://doi.org/10.1126/science.aea3884"),
+            ("Lin, H., et al. (2025). Persuading voters using human–artificial intelligence dialogues. <i>Nature</i>, <i>648</i>, 394–401.", "https://doi.org/10.1038/s41586-025-09771-9"),
+        ], papers=[],
+    ),
+    dict(
+        slug="influencer-disclosure", programme="algorithms", nav="Does influencer disclosure work?",
+        title="Does disclosing a paid partnership hurt an influencer’s post?",
+        desc="What research shows about sponsorship disclosure in influencer marketing: when labels reduce engagement, when they do not, and what brands and regulators can do.",
+        lede="Often, but not always, and the label is only part of the reason. The effect depends on how visible the disclosure is, how consistent the influencer’s persona is and how well the brand fits.",
+        sections=[
+            ("What the evidence says", "<p>Eisend and colleagues (2020) combined 61 papers on sponsored content. On average, disclosure lowered brand attitudes, credibility and evaluations of the source. It also did its job: people were more likely to recognise the content as advertising and to resist it.</p>"),
+            ("What my work adds", "<p>An average hides the cases that matter to a brand. With M. D. P. Murthy, Rishika Jain and S. Sreejesh, I ask how a disclosure interacts with the other signals in a post. The article is in press at the <i>European Journal of Marketing</i>.</p><p>An earlier version, presented at the AG Marketing meeting in November 2025, used 51,270 influencer–brand pairs with both disclosed and undisclosed posts. Discreet labels had neutral to positive effects on engagement. Prominent labels carried a penalty, which was largest when authenticity and brand fit were both low and fell by about half when the signals agreed.</p>"),
+            ("The rules in India", "<p>Guidelines from the Advertising Standards Council of India ask for an upfront label that is not buried in hashtags or a profile page. The Department of Consumer Affairs published its own guidance, <i>Endorsements Know-hows!</i>, in January 2023. Neither makes an exception for labels that cost engagement.</p>"),
+            ("What follows", "<ul><li><b>For brands.</b> Choose the partner before worrying about the wording. Good fit and a consistent persona reduce the penalty that a clear label can carry, and hiding the label is not a legitimate option.</li><li><b>For influencers.</b> Keep sponsored posts in the same voice as everything else.</li><li><b>For regulators.</b> Creators have a commercial reason to make labels discreet. Clear standards on prominence protect those who comply.</li></ul>"),
+        ],
+        refs=[
+            ("Advertising Standards Council of India. Social media disclosure guidelines.", "https://www.ascionline.in/social/guidelines/"),
+            ("Eisend, M., van Reijmersdal, E. A., Boerman, S. C., &amp; Tarrahi, F. (2020). A meta-analysis of the effects of disclosing sponsored content. <i>Journal of Advertising</i>, <i>49</i>(3), 344–366.", "https://doi.org/10.1080/00913367.2020.1765909"),
+            ("Paetz, F., &amp; Brüggemann, P. (2026). Report on the 7th working group meeting of AG Marketing. <i>Archives of Data Science, Series A</i>. Contains the abstract of the conference version.", "https://publikationen.bibliothek.kit.edu/1000193606"),
+        ], papers=["influencer-disclosure-signal-interference"],
+    ),
+    dict(
+        slug="brand-activism-and-trust", programme="ethics", nav="When brand activism builds trust",
+        title="When does brand activism build trust, and when does it backfire?",
+        desc="Research on brand activism and consumer trust: why fit and believable messages matter, how missteps undo gains, and what to ask before a brand takes a stand.",
+        lede="Taking a stand can earn trust when the brand, the cause and the customer fit together and the message is believable. When they do not, people push back.",
+        sections=[
+            ("What the evidence says", "<p>Vredenburg and colleagues (2020) separate authentic activism from “woke washing”. A brand is authentic when its message matches its purpose, its values and what it does in practice. When the message is detached from practice, the activism is inauthentic. They also suggest that a moderate mismatch between brand and cause can work better than a perfect match.</p>"),
+            ("What my work adds", "<p>My research treats activism as a balance between three parties: brand, cause and consumer. Congruence and believable messages strengthen trust. Misalignment triggers reactance, the urge to resist being told what to think. A related paper on ideological confidence and message certainty received the Franco Nicosia Best Paper Award from the Association for Consumer Research in 2025.</p><p>A second line of work follows what happens after a misstep. Laboratory, field and event studies examine how the timing, the direction and the perceived cause of a violation unravel trust that took much longer to build.</p>"),
+            ("Before a brand speaks", "<p>Four questions I would ask of any proposed campaign.</p><ul><li>What has the company already done on this issue that a sceptic could verify?</li><li>Would customers expect this brand to have a view here?</li><li>Does the certainty of the message match the strength of the record behind it?</li><li>If something goes wrong next month, what will the company say and do?</li></ul>"),
+        ],
+        refs=[
+            ("Vredenburg, J., Kapitan, S., Spry, A., &amp; Kemper, J. A. (2020). Brands taking a stand: Authentic brand activism or woke washing? <i>Journal of Public Policy &amp; Marketing</i>, <i>39</i>(4), 444–460.", "https://doi.org/10.1177/0743915620947359"),
+        ], papers=[],
+    ),
+    dict(
+        slug="pride-guilt-sustainable-consumption", programme="ethics", nav="Pride, guilt and sustainable choices",
+        title="Pride or guilt: what moves people towards sustainable choices?",
+        desc="Do pride or guilt appeals work better for sustainable behaviour? Evidence from research on second-hand shopping and simple travel, with advice for campaigns.",
+        lede="Both emotions matter, but pride is usually the better starting point. In our research on travel it persuades better than guilt, and in second-hand markets both turn personal norms into intention.",
+        sections=[
+            ("What the evidence says", "<p>Many people hold a personal norm about the environment and do not act on it. Onwezen and colleagues (2013) showed that anticipated pride and guilt help to close that gap. The emotions people expect to feel carry part of the effect of personal norms on behaviour.</p>"),
+            ("What my work adds", "<p><b>Second-hand buying.</b> In experiments and two field studies, including 1.43 million marketplace listings, awareness leads to a sense of responsibility, then to a personal norm, then to the intention to buy pre-owned. Anticipated pride and guilt strengthen the last step. Perceived social sanctions weaken the path.</p><p><b>Simple travel.</b> Among mindful travellers, caring about nature shapes identity, and identity raises well-being. Pride-based appeals outperformed guilt-based ones.</p>"),
+            ("For campaigns", "<ul><li>Let people feel good about what they chose, and about whom it helps.</li><li>Remove the reasons for embarrassment. On resale platforms that means visible quality assurance and community endorsement.</li><li>Use guilt with care. It can support a norm that already exists, but it is the weaker appeal in our travel research.</li><li>Describe the benefit to well-being, not only the money saved.</li></ul>"),
+        ],
+        refs=[
+            ("Onwezen, M. C., Antonides, G., &amp; Bartels, J. (2013). The Norm Activation Model: An exploration of the functions of anticipated pride and guilt in pro-environmental behaviour. <i>Journal of Economic Psychology</i>, <i>39</i>, 141–153.", "https://doi.org/10.1016/j.joep.2013.07.005"),
+        ], papers=["recommerce-norms-emotions-motives", "voluntary-simplicity-tourism-wellbeing"],
+    ),
+]
+
+# Results drawn as a path. Each path is a list of steps; a step is (heading, detail).
+FIGURES = {
+    "recommerce-norms-emotions-motives": dict(
+        caption="How awareness becomes an intention to buy pre-owned. Perceived social sanctions weaken the path.",
+        paths=[[("Awareness", ""), ("Responsibility", ""), ("Personal norms", ""), ("Pride and guilt", "anticipated"), ("Intention", "to buy pre-owned")]]),
+    "voluntary-simplicity-tourism-wellbeing": dict(
+        caption="From caring about nature to feeling better for the trip.",
+        paths=[[("Biospheric values", "caring about nature"), ("Self-identity", ""), ("Well-being", "")]]),
+    "metaverse-service-competence-warmth": dict(
+        caption="Two routes to engagement. Innovativeness did not significantly predict competence.",
+        paths=[[("Technology", "reliability, responsiveness, security"), ("Competence", ""), ("Engagement", "and advocacy")],
+               [("Relationship", "emotion, sociability, self-expression"), ("Warmth", ""), ("Engagement", "and advocacy")]]),
+    "nft-signal-coherence-liquidity": dict(
+        caption="The least clear of the three signals sets the outcome, not their average.",
+        paths=[[("Three signals", "brand, topology, dispersion"), ("The weakest one", "sets the limit"), ("Trade", "or no trade")]]),
+}
+
+# Media coverage, interviews, op-eds, invited talks: (year, "text with <a> link").
+# The section stays hidden until there is something to show.
+MEDIA = []

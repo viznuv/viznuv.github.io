@@ -1,0 +1,5 @@
+# All crawlers are welcome, including those used by AI search and assistants.
+User-agent: *
+Disallow: /_source/
+
+Sitemap: https://viznuv.github.io/sitemap.xml

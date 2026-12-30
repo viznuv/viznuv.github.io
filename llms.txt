@@ -1,0 +1,37 @@
+# Vishnu Prasad V
+
+> Assistant Professor of Management at SPJIMR (S. P. Jain Institute of Management and Research), Mumbai, India. Studies how artificial intelligence and other emerging technologies change consumer decisions, brand relationships and public opinion.
+
+Vishnu Prasad V is an Assistant Professor of Management at SPJIMR, Mumbai. The research examines how artificial intelligence, blockchain and virtual platforms change consumer decisions, the relationship between brands and consumers, and public opinion, using experiments together with computational methods. Recent articles appear in the *European Journal of Marketing* (in press), the *Journal of Consumer Behaviour*, the *Journal of Strategic Marketing* and the *International Journal of Tourism Research*. Vishnu received the Franco Nicosia Best Paper Award from the Association for Consumer Research in 2025 and research grants from NASMEI and the Sheth Foundation in the same year, and was selected as a Raisina Young Fellow in 2026. With S. Roy, Vishnu is co-author of *Responsible Artificial Intelligence*, forthcoming from CRC Press. Before the PhD at IIM Kozhikode, Vishnu took an MBA at IIT Bombay and worked as a product manager at Vodafone India.
+
+Contact: vishnu.prasad@spjimr.org
+Last updated: 30 December 2026
+
+## Main pages
+
+- [Research](https://viznuv.github.io/research-programme.html): three research programmes, methods, awards and pilot projects
+- [Publications](https://viznuv.github.io/publications.html): all publications, with work in progress
+- [Policy and industry](https://viznuv.github.io/policy-industry.html): research for policymakers and organisations
+- [Teaching](https://viznuv.github.io/teaching-service.html): courses, executive education and service
+- [CV](https://viznuv.github.io/cv.html): full curriculum vitae
+- [Index](https://viznuv.github.io/topics.html): alphabetical index of subjects
+
+## Journal articles
+
+- [Beyond transparency: How persona consistency and dyadic fit moderate disclosure effects in influencer marketing through signal interference](https://viznuv.github.io/publications/influencer-disclosure-signal-interference.html): European Journal of Marketing, in press. When an influencer says a post is paid for, the effect depends on what else the audience is reading from the persona and the pairing.
+- [Beyond hype: The role of signal coherence in liquidity and market-making for NFTs](https://viznuv.github.io/publications/nft-signal-coherence-liquidity.html): Journal of Strategic Marketing, 2026. DOI 10.1080/0965254X.2026.2695266. Collections trade when their signals agree with each other. The weakest signal, not the average, decides whether a buyer steps in.
+- [Exploring the new frontiers of immersive service experiences: Role of competence and warmth in the metaverse environment](https://viznuv.github.io/publications/metaverse-service-competence-warmth.html): Journal of Consumer Behaviour, 2026. DOI 10.1002/cb.70170. Technology makes a virtual service look competent. Relationships make it feel warm. Both encourage users to engage and to recommend.
+- [Embracing the pre-loved: How norms, emotions, and motives shape sustainable recommerce behavior](https://viznuv.github.io/publications/recommerce-norms-emotions-motives.html): Journal of Consumer Behaviour, 2026. DOI 10.1002/cb.70166. Personal norms lead people to buy pre-owned goods, with pride and guilt carrying the effect. Perceived social sanctions weaken it.
+- [Exploring the path to tourist well-being: Analysis of voluntary simplicity tourism engagement](https://viznuv.github.io/publications/voluntary-simplicity-tourism-wellbeing.html): International Journal of Tourism Research, 2025. DOI 10.1002/jtr.70113. Travellers who care about nature build an identity around travelling simply, and that identity raises their well-being. Pride persuades them better than guilt.
+- [What decides my purchase of non-fungible tokens?](https://viznuv.github.io/publications/what-decides-nft-purchase.html): Journal of Consumer Behaviour, 2024. DOI 10.1002/cb.2221. Exclusivity makes buyers willing to pay more for an NFT. The promise that it will gain value makes more of them want to buy.
+
+## Book
+
+- [Responsible Artificial Intelligence: Principles, Methods, and Governance for the Generative AI Era](https://viznuv.github.io/publications/responsible-artificial-intelligence-book.html): with S. Roy. CRC Press, Taylor & Francis, forthcoming.
+
+## Awards and grants
+
+- Raisina Young Fellow, Observer Research Foundation and Stiftung Mercator, 2026. Selected by the Asian Forum on Global Governance, a programme for emerging leaders in policy, geopolitics and global governance.
+- Franco Nicosia Best Paper Award, Association for Consumer Research (ACR), 2025. For “Align or Alienate? The Impact of Ideological Confidence and Message Certainty in Responses to Brand Activism”.
+- Bala & Vasantha Balachandran Faculty Research Grant, NASMEI, 2025. For “Brand Representations in Large Language Models: Developing Benchmarks for Generative Engine Optimization”.
+- Sheth Foundation Marketing Research Grant, Academy of Indian Marketing and Academy of International Business (AIM–AIB), 2025. For “Agentic AI in inclusive consumer purchase decisions”, under the special theme Marketing in the Age of AI and Sustainability.

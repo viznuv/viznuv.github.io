@@ -1,62 +1,37 @@
-# Vishnu Prasad V - Academic Website
+# viznuv.github.io
 
-Personal academic website of Vishnu Prasad V, Assistant Professor of Marketing at Jio Institute.
-Pure static HTML/CSS/JS - no build step, no framework.
+The website of Vishnu Prasad V, Assistant Professor of Management, SPJIMR.
+Live at <https://viznuv.github.io/>.
 
-## Research
+## Changing the site
 
-The site is organised around a three-pillar research programme:
+The HTML pages are generated, so do not edit them directly.
 
-1. **Consumer Psychology in Virtual Environments** - psychological mechanisms in novel digital consumption contexts
-2. **Algorithmic Marketing & Human–AI Interaction** - how algorithms shape, and are shaped by, consumer behaviour
-3. **Brand Ethics & Societal Engagement** - normative dimensions of brand–consumer relationships
+1. Edit `_source/content.py`: papers, awards, conferences, policy text, the index. Change `UPDATED` to today's date.
+   The biography, courses, appointments and home page text are in `_source/build.py`.
+2. Rebuild (Python 3, nothing to install):
 
-## Site Map
+   ```bash
+   python3 _source/build.py
+   ```
 
-```
-index.html              # Landing: hero, metrics, awards, pillars, education, experience
-cv.html                 # Full CV (print-ready, single scroll)
-publications.html       # Peer-reviewed · under review · in progress · invitations · conferences
-research-programme.html # Three-pillar research overview
-working-projects.html   # Five pilot-phase projects
-vision-values.html      # Research philosophy + methodological competencies
-teaching-service.html   # Courses · academic & university service · executive education · industry projects
-404.html                # Not-found page
-styles.css              # Design system + components + print styles
-script.js               # Sticky-nav, mobile toggle, smooth scroll, active-section highlighting
-profile.jpg             # Portrait
-```
+3. Refresh the PDF of the CV and the sharing image (needs Node and Playwright):
 
-## Features
+   ```bash
+   node _source/render.js
+   ```
 
-- Sticky translucent navigation with mobile toggle
-- Hero with portrait and gold accent ring
-- Stat-card metrics strip (publications, awards, conferences, participants)
-- Award showcase with gold left-border + ribbon icon
-- Numbered, colour-coded research-pillar cards
-- Publication cards with ABDC / FT50 chips and status pills
-- Vertical timelines for education and experience
-- Print-optimised CV (`window.print()` button)
-- Skip-link, ARIA labels, visible focus rings, `prefers-reduced-motion` honoured
+4. Commit. A push to `main` publishes the site.
 
-## Tech Notes
+The build also writes `sitemap.xml`, `robots.txt`, `llms.txt`, `publications.bib`, and the
+structured data and Google Scholar tags in each page.
 
-- Fonts: EB Garamond (body) + Inter (UI), `font-display: swap`
-- No JS framework, no package manager, no analytics
-- All internal links relative; external links open in a new tab with `rel="noopener"`
-- Tested for desktop (≥ 1024 px), tablet (768 px), and mobile (≥ 360 px)
+## Settings at the top of `content.py`
 
-## Deployment
+| Setting | What it does |
+| --- | --- |
+| `PROFILES` | Google Scholar, ORCID, LinkedIn and SPJIMR links. Blank ones are hidden. |
+| `GOOGLE_VERIFICATION`, `BING_VERIFICATION` | Ownership codes for the search consoles. |
+| `SHOW_UNDER_REVIEW` | `False` removes papers under review from the publications page and the CV. |
 
-GitHub Pages - push to the `main` branch of `viznuv.github.io`.
-
-## Contact
-
-Vishnu Prasad V · Assistant Professor, Marketing Area · Jio Institute, Navi Mumbai
-
-- Email: [Vishnu19.V@jioinstitute.edu.in](mailto:Vishnu19.V@jioinstitute.edu.in)
-- GitHub: [github.com/viznuv](https://github.com/viznuv)
-
----
-
-© 2026 Vishnu Prasad V - Last updated February 2026
+The typefaces are Libertinus Serif and Libertinus Sans, under the SIL Open Font License (`assets/fonts/OFL.txt`).

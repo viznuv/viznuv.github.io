@@ -21,7 +21,7 @@ PROFILES = {
 }
 
 # Codes from Google Search Console and Bing Webmaster Tools (the content="..." part).
-GOOGLE_VERIFICATION = ""
+GOOGLE_VERIFICATION = "jTX-aVZ5fXi24m_-Ex4NtowYBpQBnmUJ5TQyZQIBEjE"
 BING_VERIFICATION = ""
 
 # IndexNow key: lets the deployment tell Bing and others about new pages.
